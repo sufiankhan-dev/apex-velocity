@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#05060a" />
+    <meta name="description" content="APEX VELOCITY — a browser hypercar racing game starring the world's fastest production car, the 503.17 km/h Yangwang U9 Xtreme." />
+    <title>APEX VELOCITY — U9 Xtreme Hypercar Racing</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="gl" aria-label="APEX VELOCITY game canvas"></canvas>
+      <div id="cinema-bars"><span class="bar top"></span><span class="bar bottom"></span></div>
+
+      <!-- ================= BOOT LOADER ================= -->
+      <div id="loader">
+        <div class="loader-inner">
+          <div class="loader-mark">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <path d="M8 52 L26 10 L38 10 L56 52 L45 52 L41 42 L23 42 L19 52 Z M27 32 L37 32 L32 19 Z" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="loader-title">APEX<span>VELOCITY</span></div>
+          <div class="loader-sub">U9 XTREME · HYPERCAR WORLD SERIES</div>
+          <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+          <div class="loader-status" id="loaderStatus">CALIBRATING TELEMETRY…</div>
+        </div>
+      </div>
+
+      <!-- ================= MAIN MENU ================= -->
+      <div id="menu" class="screen hidden">
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M8 52 L26 10 L38 10 L56 52 L45 52 L41 42 L23 42 L19 52 Z M27 32 L37 32 L32 19 Z" fill="currentColor" />
+              </svg>
+            </div>
+            <div class="brand-text">
+              <div class="brand-name">APEX<span>VELOCITY</span></div>
+              <div class="brand-sub">HYPERCAR WORLD SERIES</div>
+            </div>
+          </div>
+          <div class="top-right">
+            <div class="record-chip">
+              <span class="chip-dot"></span>
+              <span>FIA-RECOGNISED RECORD</span>
+              <b>503.17 KM/H</b>
+            </div>
+            <button id="soundToggle" class="icon-btn" title="Toggle sound (M)" aria-label="Toggle sound">
+              <svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z" fill="currentColor"/></svg>
+              <span id="soundLabel">SOUND ON</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="menu-dock">
+          <div class="eyebrow"><span class="pulse-dot"></span> WORLD'S FASTEST PRODUCTION CAR</div>
+          <h1 class="hero-title"><span>YANGWANG</span>U9 XTREME</h1>
+          <p class="hero-blurb">
+            On 1 November 2026, on Abu Dhabi's E11, it hit <b>503.17 km/h</b> — the first production car past 500.
+            Four motors. 3,019 PS. 1,200 volts. The record holder is yours to drive.
+          </p>
+          <div class="spec-strip">
+            <div class="spec"><b>503.17</b><small>KM/H · RECORD</small></div>
+            <div class="spec"><b>3,019</b><small>PS · 2,220 KW</small></div>
+            <div class="spec"><b>1,200</b><small>VOLT PLATFORM</small></div>
+            <div class="spec"><b>30</b><small>UNITS WORLDWIDE</small></div>
+          </div>
+
+          <div class="paint-row">
+            <span class="mini-label">PAINT</span>
+            <div id="paintSwatches" class="swatches"></div>
+            <span id="paintName" class="paint-name">Rosso Record</span>
+          </div>
+
+          <div class="section-head">
+            <span class="mini-label">SELECT CIRCUIT</span>
+            <span class="section-note">4 LOCATIONS · DRY / WET / SNOW / SUN</span>
+          </div>
+          <div id="trackGrid" class="track-grid"></div>
+
+          <div class="track-detail">
+            <div class="track-detail-head">
+              <h2 id="trackName">Liwa Desert Highway</h2>
+              <span id="trackLength" class="pill">4.23 KM</span>
+            </div>
+            <p id="trackDesc"></p>
+            <div class="track-tags">
+              <span id="trackLocation" class="tag">AL DHAFRA · ABU DHABI</span>
+              <span id="trackDifficulty" class="tag">HIGH SPEED</span>
+              <span id="trackLapsLabel" class="tag">2 LAPS</span>
+            </div>
+          </div>
+
+          <button id="startBtn" class="start-btn" aria-label="Start race">
+            <span class="start-btn-glow"></span>
+            <span class="start-btn-main">
+              <span class="start-btn-label">START RACE</span>
+              <span class="start-btn-sub">3 · 2 · 1 · GO</span>
+            </span>
+            <span class="start-btn-arrow">
+              <svg viewBox="0 0 24 24" width="24" height="24"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+          </button>
+
+          <div class="key-hints">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span>
+            <span><kbd>SHIFT</kbd> XTREME</span>
+            <span><kbd>SPACE</kbd> DRIFT</span>
+            <span><kbd>C</kbd> CAMERA</span>
+            <span><kbd>R</kbd> RESET</span>
+            <span><kbd>ESC</kbd> PAUSE</span>
+          </div>
+        </div>
+
+        <div class="stage-caption">
+          <div class="stage-caption-line"></div>
+          <div>
+            <b>U9 XTREME <span>//</span> CHASSIS 01</b>
+            <small>DRAG TO ORBIT · ENGINEERED FOR 503.17 KM/H</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= HUD ================= -->
+      <div id="hud" class="screen hidden">
+        <div class="hud-tl glass-hud">
+          <div class="hud-cell">
+            <span class="hud-label">POSITION</span>
+            <div class="hud-big"><b id="hudPos">6</b><span>/6</span></div>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-cell">
+            <span class="hud-label">LAP</span>
+            <div class="hud-big"><b id="hudLap">1</b><span>/<span id="hudLaps">3</span></span></div>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-cell hud-cell-track">
+            <span class="hud-label">CIRCUIT</span>
+            <div class="hud-track-name" id="hudTrackName">LIWA HIGHWAY</div>
+          </div>
+        </div>
+
+        <div class="hud-timer glass-hud">
+          <span class="hud-label">RACE TIME</span>
+          <div class="hud-time" id="hudTime">00:00.000</div>
+          <div class="hud-time-sub">
+            <span>LAST <b id="hudLast">--:--.---</b></span>
+            <span>BEST <b id="hudBest">--:--.---</b></span>
+          </div>
+        </div>
+
+        <div class="hud-map glass-hud">
+          <div class="map-head"><span id="hudMapName">LIWA HIGHWAY</span><span class="live-dot"></span></div>
+          <canvas id="minimap" width="440" height="440"></canvas>
+        </div>
+
+        <div class="hud-record-chip"><span class="chip-dot"></span> FIA RECORD <b>503.17</b> KM/H</div>
+
+        <div class="hud-boost glass-hud">
+          <div class="boost-top">
+            <span class="hud-label">XTREME BOOST</span>
+            <span id="hudBoostPct">100%</span>
+          </div>
+          <div class="boost-bar"><div class="boost-bar-fill" id="hudBoostFill"></div><div class="boost-bar-sheen"></div></div>
+          <div class="boost-bottom">
+            <span class="boost-key"><kbd>SHIFT</kbd> HOLD TO BOOST</span>
+            <span id="hudPower">0 kW</span>
+          </div>
+        </div>
+
+        <div class="hud-speed">
+          <div class="speed-glow"></div>
+          <svg viewBox="0 0 260 260" class="speed-svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="speedGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-2)" />
+              </linearGradient>
+            </defs>
+            <circle cx="130" cy="130" r="108" class="gauge-track" transform="rotate(135 130 130)" stroke-dasharray="508.94 9999" />
+            <circle id="hudSpeedArc" cx="130" cy="130" r="108" class="gauge-fill" transform="rotate(135 130 130)" stroke-dasharray="508.94 9999" stroke-dashoffset="508.94" />
+            <g id="speedTicks"></g>
+          </svg>
+          <div class="speed-center">
+            <div class="speed-mode" id="hudMode">AWD · 1200V</div>
+            <div class="speed-val" id="hudSpeed">0</div>
+            <div class="speed-unit">km/h</div>
+            <div class="speed-kw" id="hudKw">0 kW</div>
+          </div>
+        </div>
+
+        <div class="hud-cam glass-hud"><span id="hudCam">CHASE</span><kbd>C</kbd></div>
+
+        <div id="countdown"></div>
+        <div id="centerMsg"><b></b><span></span></div>
+        <div id="warnMsg">WRONG WAY · PRESS R TO RESET</div>
+      </div>
+
+      <!-- ================= TOUCH CONTROLS ================= -->
+      <div id="touch" class="touch-controls hidden">
+        <div class="touch-group touch-steer">
+          <button data-touch="left" aria-label="Steer left">◀</button>
+          <button data-touch="right" aria-label="Steer right">▶</button>
+        </div>
+        <div class="touch-group touch-pedals">
+          <button data-touch="drift" class="small">DRIFT</button>
+          <button data-touch="boost" class="boost">XTREME</button>
+          <button data-touch="brake" class="brake">BRAKE</button>
+          <button data-touch="gas" class="gas">GAS</button>
+        </div>
+      </div>
+
+      <!-- ================= OVERLAYS ================= -->
+      <div id="trackLoading" class="overlay hidden">
+        <div class="loading-card">
+          <div class="ring-loader"><span></span><span></span><span></span></div>
+          <span class="kicker">PREPARING CIRCUIT</span>
+          <h2 id="loadingTrackName">LIWA DESERT HIGHWAY</h2>
+          <p id="loadingTip">Generating terrain, lighting and environment reflections…</p>
+        </div>
+      </div>
+
+      <div id="pause" class="overlay hidden">
+        <div class="overlay-card">
+          <span class="kicker">RACE PAUSED</span>
+          <h2>TAKE A BREATH</h2>
+          <p class="overlay-copy">The record can wait. Your U9 Xtreme is holding position on the circuit.</p>
+          <div class="overlay-keys">
+            <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> DRIVE</span>
+            <span><kbd>SHIFT</kbd> XTREME BOOST</span>
+            <span><kbd>SPACE</kbd> DRIFT</span>
+            <span><kbd>C</kbd> CAMERA</span>
+            <span><kbd>R</kbd> RESET TO TRACK</span>
+            <span><kbd>M</kbd> SOUND</span>
+          </div>
+          <div class="btn-row">
+            <button id="resumeBtn" class="btn-primary">RESUME RACE</button>
+            <button id="restartBtn" class="btn-ghost">RESTART</button>
+            <button id="quitBtn" class="btn-ghost">QUIT TO MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="results" class="overlay hidden">
+        <div class="overlay-card results-card">
+          <span class="kicker" id="resKicker">RACE COMPLETE</span>
+          <div class="res-head">
+            <div>
+              <h2 id="resTitle">P1 FINISH</h2>
+              <p id="resTrackName">Liwa Desert Highway</p>
+            </div>
+            <div class="res-place"><b id="resPlace">P1</b><span>/6</span></div>
+          </div>
+          <div class="res-stats">
+            <div><span>RACE TIME</span><b id="resTime">00:00.000</b></div>
+            <div><span>BEST LAP</span><b id="resBest">00:00.000</b></div>
+            <div><span>TOP SPEED</span><b id="resTop">000.0</b><small>KM/H</small></div>
+            <div><span>XTREME BOOST</span><b id="resBoost">0.0</b><small>SEC</small></div>
+          </div>
+          <div id="resRecord" class="res-record hidden"><span class="chip-dot"></span> 500+ CLUB · RECORD TERRITORY</div>
+          <div class="standings" id="resStandings"></div>
+          <div class="btn-row">
+            <button id="againBtn" class="btn-primary">RACE AGAIN</button>
+            <button id="changeBtn" class="btn-ghost">CHANGE CIRCUIT</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="webglError" class="overlay hidden">
+        <div class="overlay-card">
+          <span class="kicker">RENDERER OFFLINE</span>
+          <h2>WEBGL 2 REQUIRED</h2>
+          <p class="overlay-copy">APEX VELOCITY needs a browser with WebGL 2 and hardware acceleration enabled. Please open it in the latest Chrome, Edge, Firefox or Safari.</p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
