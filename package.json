@@ -1,0 +1,27 @@
+{
+  "name": "apexvelocity",
+  "version": "1.0.0",
+  "description": "APEX VELOCITY - browser hypercar racing game starring the 503.17 km/h Yangwang U9 Xtreme",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite"
+  },
+  "keywords": [],
+  "author": "Apex Velocity",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@fontsource/orbitron": "^6.0.0",
+    "@fontsource/rajdhani": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  },
+  "private": true
+}
